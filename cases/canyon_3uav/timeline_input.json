@@ -1,0 +1,66 @@
+{
+  "case_id": "canyon-3uav",
+  "compute": {
+    "uav1": {"gflops": 40, "efficiency": 0.5},
+    "uav2": {"gflops": 40, "efficiency": 0.5},
+    "uav3": {"gflops": 30, "efficiency": 0.5},
+    "edge": {"gflops": 400, "efficiency": 0.6}
+  },
+  "links": {
+    "uav1-edge": {"uplink_mbps": 20, "downlink_mbps": 50},
+    "uav2-edge": {"uplink_mbps": 20, "downlink_mbps": 50},
+    "uav3-edge": {"uplink_mbps": 15, "downlink_mbps": 40},
+    "edge-gcs": {"uplink_mbps": 100, "downlink_mbps": 100},
+    "uav1-gcs": {"uplink_mbps": 20, "downlink_mbps": 30},
+    "uav2-gcs": {"uplink_mbps": 20, "downlink_mbps": 30},
+    "uav3-gcs": {"uplink_mbps": 20, "downlink_mbps": 30}
+  },
+  "tasks": [
+    {
+      "id": "T1",
+      "source": "uav1",
+      "policy": "edge",
+      "compute_node": "edge",
+      "data_mb": 12,
+      "inference_gflop": 400,
+      "result_kb": 200,
+      "deadline_ms": 8000,
+      "released_ms": 0,
+      "upload_link": "uav1-edge",
+      "return_link": "edge-gcs",
+      "local_return_link": "uav1-gcs"
+    },
+    {
+      "id": "T2",
+      "source": "uav2",
+      "policy": "edge",
+      "compute_node": "edge",
+      "data_mb": 20,
+      "inference_gflop": 600,
+      "result_kb": 200,
+      "deadline_ms": 10000,
+      "released_ms": 0,
+      "upload_link": "uav2-edge",
+      "return_link": "edge-gcs",
+      "local_return_link": "uav2-gcs"
+    },
+    {
+      "id": "T3",
+      "source": "uav3",
+      "policy": "edge",
+      "compute_node": "edge",
+      "data_mb": 8,
+      "inference_gflop": 300,
+      "result_kb": 120,
+      "deadline_ms": 15000,
+      "released_ms": 0,
+      "upload_link": "uav3-edge",
+      "return_link": "edge-gcs",
+      "local_return_link": "uav3-gcs"
+    }
+  ],
+  "link_down_windows": [
+    {"link": "uav2-edge", "start_ms": 3000, "end_ms": 12000}
+  ],
+  "retry": {"max_retries": 1, "backoff_ms": 500}
+}

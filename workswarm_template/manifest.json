@@ -1,0 +1,19 @@
+{
+  "package_type": "agent_template",
+  "name": "低空链路韧性分析专家",
+  "description": "面向城市低空无人机任务，诊断遮挡、退化与断链，比较协同处置路线，给出可执行验证计划与可追溯证据。",
+  "persona": {"dir": "./persona"},
+  "display_name": {
+    "zh": "低空链路韧性分析专家",
+    "en": "UAV Link Resilience Analyst"
+  },
+  "display_description": {
+    "zh": "把一次低空任务的链路异常，变成可核查的诊断、可比较的方案和可执行的验证计划。",
+    "en": "Turn a low-altitude link anomaly into a traceable diagnosis, comparable options, and an executable validation plan."
+  },
+  "skills": [{"dir": "./skills/uav-link-resilience", "mode": "all"}],
+  "tags": [
+    {"zh": "检测与分析", "en": "Detection and analysis"},
+    {"zh": "低空通信", "en": "Low-altitude communications"}
+  ]
+}

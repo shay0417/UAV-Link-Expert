@@ -1,0 +1,85 @@
+{
+  "case_id": "lansing-blockage-3uav",
+  "title": "城市街谷三机巡检：uav2 上行链路遮挡中断",
+  "nodes": {
+    "uav1": {"kind": "uav", "gflops": 40, "efficiency": 0.5},
+    "uav2": {"kind": "uav", "gflops": 40, "efficiency": 0.5},
+    "uav3": {"kind": "uav", "gflops": 30, "efficiency": 0.5},
+    "relay": {"kind": "relay", "gflops": 0},
+    "edge": {"kind": "edge", "gflops": 400, "efficiency": 0.6}
+  },
+  "links": {
+    "uav1-edge": {"uplink_mbps": 20, "downlink_mbps": 50},
+    "uav2-edge": {"uplink_mbps": 20, "downlink_mbps": 50},
+    "uav3-edge": {"uplink_mbps": 15, "downlink_mbps": 40},
+    "uav1-relay": {"uplink_mbps": 30, "downlink_mbps": 30},
+    "uav2-relay": {"uplink_mbps": 30, "downlink_mbps": 30},
+    "uav3-relay": {"uplink_mbps": 25, "downlink_mbps": 25},
+    "relay-edge": {"uplink_mbps": 100, "downlink_mbps": 100},
+    "edge-gcs": {"uplink_mbps": 100, "downlink_mbps": 100},
+    "uav1-gcs": {"uplink_mbps": 20, "downlink_mbps": 30},
+    "uav2-gcs": {"uplink_mbps": 20, "downlink_mbps": 30},
+    "uav3-gcs": {"uplink_mbps": 20, "downlink_mbps": 30}
+  },
+  "faults": [
+    {"link": "uav2-edge", "start_ms": 3000, "end_ms": 12000, "type": "outage"}
+  ],
+  "tasks": [
+    {
+      "id": "T1",
+      "source": "uav1",
+      "data_mb": 12,
+      "inference_gflop": 400,
+      "result_kb": 200,
+      "release_ms": 0,
+      "deadline_ms": 8000,
+      "candidates": [
+        {"node": "edge", "upload_links": ["uav1-edge"], "return_links": ["edge-gcs"]},
+        {"node": "uav1", "upload_links": [], "return_links": ["uav1-gcs"]},
+        {"node": "edge", "upload_links": ["uav1-relay", "relay-edge"], "return_links": ["edge-gcs"]}
+      ]
+    },
+    {
+      "id": "T2",
+      "source": "uav2",
+      "data_mb": 20,
+      "inference_gflop": 600,
+      "result_kb": 200,
+      "release_ms": 0,
+      "deadline_ms": 10000,
+      "candidates": [
+        {"node": "edge", "upload_links": ["uav2-edge"], "return_links": ["edge-gcs"]},
+        {"node": "uav2", "upload_links": [], "return_links": ["uav2-gcs"]},
+        {"node": "edge", "upload_links": ["uav2-relay", "relay-edge"], "return_links": ["edge-gcs"]}
+      ]
+    },
+    {
+      "id": "T3",
+      "source": "uav3",
+      "data_mb": 8,
+      "inference_gflop": 300,
+      "result_kb": 120,
+      "release_ms": 0,
+      "deadline_ms": 15000,
+      "candidates": [
+        {"node": "edge", "upload_links": ["uav3-edge"], "return_links": ["edge-gcs"]},
+        {"node": "uav3", "upload_links": [], "return_links": ["uav3-gcs"]},
+        {"node": "edge", "upload_links": ["uav3-relay", "relay-edge"], "return_links": ["edge-gcs"]}
+      ]
+    },
+    {
+      "id": "T4",
+      "source": "uav1",
+      "data_mb": 6,
+      "inference_gflop": 200,
+      "result_kb": 100,
+      "release_ms": 20000,
+      "deadline_ms": 8000,
+      "candidates": [
+        {"node": "edge", "upload_links": ["uav1-edge"], "return_links": ["edge-gcs"]},
+        {"node": "uav1", "upload_links": [], "return_links": ["uav1-gcs"]},
+        {"node": "edge", "upload_links": ["uav1-relay", "relay-edge"], "return_links": ["edge-gcs"]}
+      ]
+    }
+  ]
+}

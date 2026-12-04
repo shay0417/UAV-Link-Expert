@@ -1,0 +1,17 @@
+{
+  "case_id": "canyon-nlos-uav2",
+  "frequency_mhz": 3600,
+  "distance_m": 300,
+  "tx_power_dbm": 20,
+  "tx_gain_dbi": 2,
+  "rx_gain_dbi": 2,
+  "cable_loss_db": 1,
+  "bandwidth_mhz": 20,
+  "noise_figure_db": 6,
+  "required_snr_db": 10,
+  "obstruction_loss_db": 18,
+  "notes": [
+    "遮挡损耗 18 dB 为 [假设]，需用 E3 实测 CIR 标定后替换。",
+    "载频 3.6 GHz 与街谷几何来自 E3；其余射频参数为演示假设。"
+  ]
+}

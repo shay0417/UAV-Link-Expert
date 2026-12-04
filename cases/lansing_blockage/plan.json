@@ -1,0 +1,25 @@
+{
+  "case_id": "lansing-blockage-3uav",
+  "decisions": [
+    {
+      "task": "T1",
+      "candidate": 0,
+      "reason": "直连预计 6.48 s，余量 1.52 s，够用；改走中继只快 0.64 s，却多占一跳带宽。"
+    },
+    {
+      "task": "T2",
+      "candidate": 2,
+      "reason": "直连在 3–12 s 中断，预计 22.52 s 超时；机载推理约 30.05 s 更慢；经中继预计 9.45 s，可按时。"
+    },
+    {
+      "task": "T3",
+      "candidate": 0,
+      "reason": "直连 5.53 s，余量 9.47 s；中继只快 1.07 s，收益不足以抵消额外占用。"
+    },
+    {
+      "task": "T4",
+      "candidate": 0,
+      "reason": "释放时中断已恢复，直连 3.24 s，无需中继。"
+    }
+  ]
+}
